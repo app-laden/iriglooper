@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>BlueBoard Looper 5.3</title>
+<title>BlueBoard Looper 5.4</title>
 <style>
 :root{--bg:#111418;--card:#1b2027;--card2:#151a20;--line:#2c333d;--txt:#e8ecf1;--dim:#8b95a3;--rec:#e5484d;--dub:#f5a524;--play:#30a46c;--stop:#5b6573;--acc:#3e8ef7}
 *{box-sizing:border-box}
@@ -201,7 +201,7 @@ label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--txt);font-si
         <span id="recInfo" class="small"></span>
       </div>
       <div class="col">
-        <div class="ch" style="margin:0"><h2>Loops</h2></div>
+        <div class="ch" style="margin:0"><h2>Loops</h2><span class="small" id="loopsWhere"></span></div>
         <div class="line"><input type="text" id="sesName" placeholder="Name (optional)"><button id="saveSesBtn" class="primary">Sichern</button><button id="loopWavBtn" title="Aktuellen Loop als WAV speichern (ohne Drums)">WAV</button></div>
         <div id="sesList"></div>
       </div>
@@ -234,6 +234,16 @@ label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--txt);font-si
       <label class="chk"><input type="checkbox" id="ccChk"> CC: jeder Wert löst aus (Toggle-Modus)</label>
       <div class="small">BlueBoard beim Einschalten mit gedrückter Taste C starten (Modus 2, sendet CC 20–23 – voreingestellt).</div>
     </section>
+    <section class="card"><h2>Speicherort</h2>
+      <label>Gesicherte Loops, WAV-Dateien und Mitschnitte<select id="storeSel">
+        <option value="browser">Im Browser (Loops) / Download-Ordner (WAV)</option>
+        <option value="folder">In einem Ordner auf dem Mac</option></select></label>
+      <div id="storeFolderRow" class="hide" style="display:flex;flex-direction:column;gap:6px">
+        <div class="line"><span class="small">Ordner: <b id="dirName"></b></span><button id="dirPick">Ordner wählen …</button></div>
+        <div class="line"><button id="dirGrant" class="primary hide">Zugriff erlauben</button><button id="copyToFolder">Loops aus dem Browser in den Ordner kopieren</button></div>
+      </div>
+      <div class="small" id="storeNote">Im Ordner wird jeder Loop als eigene Datei „Name.looper“ gespeichert – mit Spuren bzw. Stufen, Tempo, Beats und benutzten Drum-Loop-Dateien. So lassen sich Loops sichern (z. B. iCloud Drive) und auf einem anderen Mac weiterverwenden. Chrome fragt nach einem Neustart eventuell erneut nach dem Zugriff.</div>
+    </section>
     <section class="card"><h2>Mitschnitt</h2>
       <label>Reicht maximal zurück<select id="recMinSel"><option value="1">1 Minute</option><option value="2">2 Minuten</option><option value="5">5 Minuten</option><option value="10">10 Minuten</option><option value="15">15 Minuten</option></select></label>
       <label class="chk"><input type="checkbox" id="recDrumsChk"> Drums im Mitschnitt</label>
@@ -259,7 +269,8 @@ label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--txt);font-si
     <li><b>Zwei Beats:</b> Jeder Beat hat eigenes Pattern bzw. eigene Loop-Datei, eigenes Tempo und eigene Lautstärke. Ist ein Loop aufgenommen, laufen beide Beats in dessen Tempo; hat ein Beat etwa das halbe oder doppelte Tempo, bleibt dieses Verhältnis erhalten (z. B. Halftime-Teil).</li>
     <li>Ohne Pedal: Tasten 1–4 auf der Tastatur oder die Kacheln A–D anklicken.</li>
     <li><b>Setup</b> (⚙ oben rechts): Audio-Geräte, Eingangspegel, Latenz, MIDI-Tasten, Mitschnitt-Länge und Drum-Loop-Dateien – einmal einstellen, wird gespeichert.</li>
-    <li><b>Mitschnitt:</b> läuft nach „Audio starten“ immer mit. Im Setup wählst du, wie weit er maximal zurückreicht (1–15 Minuten, ca. 5,8 MB Arbeitsspeicher je Minute), auf dem Hauptbildschirm unter „Mitschnitt“, was gespeichert wird: die letzten 4–64 Takte (mit Drums oder Loop) oder die letzten Minuten. Die WAV-Datei landet im Download-Ordner. Ändern der Puffer-Länge verwirft den bisherigen Mitschnitt.</li>
+    <li><b>Mitschnitt:</b> läuft nach „Audio starten“ immer mit. Im Setup wählst du, wie weit er maximal zurückreicht (1–15 Minuten, ca. 5,8 MB Arbeitsspeicher je Minute), auf dem Hauptbildschirm unter „Mitschnitt“, was gespeichert wird: die letzten 4–64 Takte (mit Drums oder Loop) oder die letzten Minuten. Die WAV-Datei landet im Download-Ordner bzw. im gewählten Ordner (Setup → Speicherort). Ändern der Puffer-Länge verwirft den bisherigen Mitschnitt.</li>
+    <li><b>Speicherort</b> (Setup): im Browser oder in einem Ordner auf dem Mac. Im Ordner wird jeder Loop als Datei „Name.looper“ abgelegt (inkl. Beats und Drum-Loop-Dateien) – zum Sichern, z. B. in iCloud Drive, und zum Weiterverwenden auf einem anderen Mac. WAV-Dateien und Mitschnitte landen dann auch dort. Fragt Chrome nach einem Neustart erneut, unter „Loops“ auf „Zugriff erlauben“ klicken.</li>
     <li><b>Loops sichern:</b> speichert Stufen, Tempo und beide Beats im Browser. „Laden“ holt den Loop zurück (gestoppt) – C oder A startet ihn, Overdubs gehen wie gewohnt. „WAV“ speichert einen Durchlauf des Loops ohne Drums.</li>
     <li><b>Takt-Synchronisation:</b> Laufen die Drums, beginnt und endet die erste Aufnahme immer an einem Taktanfang. Tritt A irgendwann im Takt vor dem Einsatz („BEREIT“, Countdown in Schlägen) – die Aufnahme startet am nächsten Taktanfang. Ein Tritt bis ein Viertel nach dem Taktanfang (also etwas zu spät) zählt noch zu diesem Takt. Zum Beenden A im letzten Takt treten: Die Aufnahme läuft bis zum Taktende und der Loop schließt sich nahtlos. Danach ist das Tempo an den Loop gebunden. Startest du die Drums erst zu einem fertigen Loop, passt sich das Tempo der Drums dem Loop an.</li>
     <li><b>Eigene Drum-Loops:</b> lizenzfreie WAV- oder MP3-Loops (z. B. von looperman.com) im Setup unter „Drum-Loop-Dateien“ für Beat 1 oder 2 laden. Steht das Tempo im Dateinamen (z. B. „Funk 95 BPM“), erkennt die App die Taktzahl selbst; sonst unter „Takte“ korrigieren. Die Dateien bleiben nur in diesem Browser auf diesem Gerät.</li>
@@ -284,7 +295,7 @@ label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--txt);font-si
 
 <script>
 "use strict";
-const VERSION='5.3';
+const VERSION='5.4';
 const KONTAKT_URL='https://github.com/app-laden';
 const $=id=>document.getElementById(id);
 $('ver').textContent=VERSION;$('ver2').textContent=VERSION;
@@ -295,7 +306,7 @@ const store={
   set(k,v){try{localStorage.setItem('bbl_'+k,JSON.stringify(v))}catch(e){}}
 };
 let cfg=Object.assign({latMs:null,ccAny:false,monitor:false,inGain:1,loopVol:0.9,chan:0,inDev:'',outDev:'',
-  drumVol:0.8,bpm:100,pattern:'p:0',mode:1,recMin:5,recDrums:true,back:'all'},store.get('cfg',{}));
+  drumVol:0.8,bpm:100,pattern:'p:0',mode:1,store:'browser',recMin:5,recDrums:true,back:'all'},store.get('cfg',{}));
 if(!Array.isArray(cfg.beats))cfg.beats=[{pattern:cfg.pattern||'p:0',bpm:cfg.bpm||100,vol:1},{pattern:'p:3',bpm:cfg.bpm||100,vol:1}];
 let map={A:'c0:20',B:'c0:21',C:'c0:22',D:'c0:23'};
 {const m=store.get('map',{});for(const k in map)if(m[k])map[k]=m[k];}
@@ -925,10 +936,11 @@ function clap(t,v,out){
 const DB={
   db:null,
   open(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('kein IndexedDB'));
-    const r=indexedDB.open('bbl-loops',2);
+    const r=indexedDB.open('bbl-loops',3);
     r.onupgradeneeded=()=>{const db=r.result;
       if(!db.objectStoreNames.contains('loops'))db.createObjectStore('loops',{keyPath:'id',autoIncrement:true});
-      if(!db.objectStoreNames.contains('sessions'))db.createObjectStore('sessions',{keyPath:'id',autoIncrement:true});};
+      if(!db.objectStoreNames.contains('sessions'))db.createObjectStore('sessions',{keyPath:'id',autoIncrement:true});
+      if(!db.objectStoreNames.contains('kv'))db.createObjectStore('kv',{keyPath:'k'});};
     r.onsuccess=()=>{DB.db=r.result;res();};r.onerror=()=>rej(r.error);});},
   tx(mode,st='loops'){return DB.db.transaction(st,mode).objectStore(st);},
   all(st){return new Promise((res,rej)=>{const q=DB.tx('readonly',st).getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});},
@@ -944,7 +956,7 @@ function guessBars(name,dur){
 }
 async function loadUserLoops(){
   try{await DB.open();userLoops=await DB.all();}catch(e){console.warn(e);userLoops=[];}
-  fillPatterns();loadSessions();
+  fillPatterns();await initStore();loadSessions();
 }
 async function decodeLoop(u){
   if(decoded[u.id]||!ctx)return decoded[u.id];
@@ -1079,6 +1091,152 @@ function buildBeatUI(){
   $('dStop').onclick=()=>{drumsPaused=false;stopDrums();};
 }
 
+// ================= Speicherort: Browser oder Ordner auf dem Mac =================
+// Im Ordner-Modus wird jeder gesicherte Loop als eigene Datei „Name.looper“ abgelegt
+// (Stufen bzw. Spuren, Tempo, Beats und benutzte Drum-Loop-Dateien eingebettet).
+// WAV-Dateien und Mitschnitte landen dann ebenfalls in diesem Ordner.
+const FS_OK=!!window.showDirectoryPicker;
+let dirHandle=null,dirOK=false;
+const KV={
+  get(k){return new Promise(res=>{try{const q=DB.tx('readonly','kv').get(k);q.onsuccess=()=>res(q.result?q.result.v:null);q.onerror=()=>res(null);}catch(e){res(null);}});},
+  set(k,v){return new Promise(res=>{try{const q=DB.tx('readwrite','kv').put({k,v});q.onsuccess=()=>res(true);q.onerror=()=>res(false);}catch(e){res(false);}});}
+};
+const useFolder=()=>cfg.store==='folder'&&FS_OK&&!!dirHandle;
+async function folderReady(interactive){
+  if(!dirHandle){dirOK=false;return false;}
+  const o={mode:'readwrite'};
+  try{
+    if(await dirHandle.queryPermission(o)==='granted'){dirOK=true;return true;}
+    if(interactive&&await dirHandle.requestPermission(o)==='granted'){dirOK=true;return true;}
+  }catch(e){console.warn(e);}
+  dirOK=false;return false;
+}
+async function pickFolder(){
+  if(!FS_OK){flash('Dieser Browser kann keine Ordner wählen – bitte Chrome oder Edge');return;}
+  try{
+    const h=await window.showDirectoryPicker({id:'bbl-looper',mode:'readwrite'});
+    dirHandle=h;await KV.set('dir',h);cfg.store='folder';saveCfg();
+    await folderReady(true);updateStoreUI();await loadSessions();
+    flash('Speicherort: Ordner „'+h.name+'“');
+  }catch(e){if(e.name!=='AbortError')flash('Ordner konnte nicht gewählt werden: '+e.message);}
+}
+function whereTxt(){return useFolder()&&dirOK?'im Ordner „'+dirHandle.name+'“':'im Download-Ordner';}
+async function writeFile(name,blob){
+  let fn=name,dot=name.lastIndexOf('.'),base=dot>0?name.slice(0,dot):name,ext=dot>0?name.slice(dot):'';
+  for(let i=2;i<100;i++){try{await dirHandle.getFileHandle(fn);fn=base+' ('+i+')'+ext;}catch(e){break;}}
+  const fh=await dirHandle.getFileHandle(fn,{create:true});const w=await fh.createWritable();await w.write(blob);await w.close();
+  return fn;
+}
+function download(blob,name){
+  if(useFolder()){
+    folderReady(true).then(ok=>{
+      if(ok)return writeFile(name,blob).then(fn=>flash('Gespeichert: „'+fn+'“ im Ordner „'+dirHandle.name+'“'));
+      flash('Kein Zugriff auf den Ordner – Datei geht in den Download-Ordner');anchorDownload(blob,name);
+    }).catch(e=>{flash('Speichern im Ordner fehlgeschlagen – Download-Ordner');anchorDownload(blob,name);});
+    return;
+  }
+  anchorDownload(blob,name);
+}
+function anchorDownload(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
+}
+// ---------- Dateiformat .looper ----------
+function packSession(s){
+  const parts=[];let off=0;
+  const add=ab=>{parts.push(new Uint8Array(ab));const o={off,len:ab.byteLength};off+=ab.byteLength;return o;};
+  const h={format:'bbl-looper',version:1,app:VERSION,name:s.name,date:s.date,sr:s.sr,mode:s.mode||1,lockBar:s.lockBar,L:s.L||0,slot:s.slot,beats:s.beats};
+  if(h.mode===2)h.tracks=s.tracks.map(t=>t?Object.assign({L:t.L,muted:t.muted,playing:t.playing},add(t.data)):null);
+  else h.layers=s.layers.map(l=>Object.assign({muted:l.muted},add(l.data)));
+  h.drumLoops=[];
+  (s.beats||[]).forEach(b=>{
+    if(!b.pattern||!b.pattern.startsWith('u:')||h.drumLoops.some(d=>d.key===b.pattern))return;
+    const u=userLoops.find(x=>'u:'+x.id===b.pattern);
+    if(u)h.drumLoops.push(Object.assign({key:b.pattern,name:u.name,bars:u.bars},add(u.data)));
+  });
+  const hj=new TextEncoder().encode(JSON.stringify(h));
+  const pre=new DataView(new ArrayBuffer(12));
+  [66,66,76,80].forEach((c,i)=>pre.setUint8(i,c));pre.setUint32(4,1,true);pre.setUint32(8,hj.length,true);
+  return new Blob([pre.buffer,hj,...parts],{type:'application/octet-stream'});
+}
+async function readHeader(file){
+  const pre=new DataView(await file.slice(0,12).arrayBuffer());
+  if(pre.byteLength<12||String.fromCharCode(pre.getUint8(0),pre.getUint8(1),pre.getUint8(2),pre.getUint8(3))!=='BBLP')throw new Error('keine Looper-Datei');
+  const hl=pre.getUint32(8,true);
+  const h=JSON.parse(new TextDecoder().decode(await file.slice(12,12+hl).arrayBuffer()));
+  h._base=12+hl;return h;
+}
+async function unpackSession(file){
+  const h=await readHeader(file);const all=await file.arrayBuffer();
+  const get=x=>all.slice(h._base+x.off,h._base+x.off+x.len);
+  const s={name:h.name,date:h.date,sr:h.sr,mode:h.mode,lockBar:h.lockBar,L:h.L,slot:h.slot,beats:h.beats};
+  if(h.mode===2)s.tracks=h.tracks.map(t=>t?{L:t.L,muted:t.muted,playing:t.playing,data:get(t)}:null);
+  else s.layers=h.layers.map(l=>({muted:l.muted,data:get(l)}));
+  // eingebettete Drum-Loops übernehmen (gleicher Name und gleiche Größe = schon vorhanden)
+  let changed=false;
+  for(const d of h.drumLoops||[]){
+    const data=get(d);
+    let u=userLoops.find(x=>x.name===d.name&&x.data&&x.data.byteLength===data.byteLength);
+    if(!u){u={name:d.name,data,bars:d.bars};try{u.id=await DB.put(u);}catch(e){u.id=Date.now();}userLoops.push(u);changed=true;}
+    s.beats=s.beats.map(b=>b.pattern===d.key?Object.assign({},b,{pattern:'u:'+u.id}):b);
+  }
+  if(changed)fillPatterns();
+  return s;
+}
+// ---------- Sichern / Liste / Laden / Löschen ----------
+async function persistSession(s){
+  if(useFolder()){
+    if(!await folderReady(true)){flash('Kein Zugriff auf den Ordner – bitte im Setup erlauben');return false;}
+    try{const fn=await writeFile(safeName(s.name)+'.looper',packSession(s));await loadSessions();flash('„'+s.name+'“ gesichert als „'+fn+'“');return true;}
+    catch(e){flash('Sichern im Ordner fehlgeschlagen: '+e.message);return false;}
+  }
+  try{s.id=await DB.put(s,'sessions');}catch(e){flash('Sichern fehlgeschlagen: '+e.message);return false;}
+  sessions.push(s);renderSessions();flash('„'+s.name+'“ gesichert (im Browser)');return true;
+}
+async function listFolderSessions(){
+  const out=[];
+  for await(const [name,h] of dirHandle.entries()){
+    if(h.kind!=='file'||!name.toLowerCase().endsWith('.looper'))continue;
+    try{const f=await h.getFile();const hd=await readHeader(f);
+      out.push({src:'file',fileName:name,handle:h,name:hd.name||name.replace(/\.looper$/i,''),date:hd.date||f.lastModified,sr:hd.sr,mode:hd.mode,lockBar:hd.lockBar,L:hd.L,slot:hd.slot,layers:hd.layers,tracks:hd.tracks});}
+    catch(e){console.warn('Datei übersprungen',name,e);}
+  }
+  return out;
+}
+async function fullSession(s){return s.src==='file'?await unpackSession(await s.handle.getFile()):s;}
+async function deleteSessionEntry(s){
+  if(s.src==='file'){await dirHandle.removeEntry(s.fileName);}else await DB.del(s.id,'sessions');
+}
+async function copyBrowserLoopsToFolder(){
+  if(!useFolder()||!await folderReady(true)){flash('Zuerst einen Ordner wählen und Zugriff erlauben');return;}
+  let list=[];try{list=await DB.all('sessions');}catch(e){}
+  if(!list.length){flash('Im Browser sind keine Loops gesichert');return;}
+  let n=0;for(const s of list){try{await writeFile(safeName(s.name)+'.looper',packSession(s));n++;}catch(e){console.warn(e);}}
+  await loadSessions();flash(n+' Loop(s) in den Ordner kopiert');
+}
+function updateStoreUI(){
+  const f=cfg.store==='folder';
+  $('storeSel').value=f?'folder':'browser';
+  $('storeFolderRow').classList.toggle('hide',!f);
+  $('dirName').textContent=dirHandle?'„'+dirHandle.name+'“'+(dirOK?'':' – Zugriff muss erlaubt werden'):'noch kein Ordner gewählt';
+  $('dirGrant').classList.toggle('hide',!dirHandle||dirOK);
+  $('loopsWhere').textContent=useFolder()?'Ordner „'+dirHandle.name+'“':'im Browser';
+  if(!FS_OK){$('storeSel').disabled=true;$('storeNote').textContent='Ordner-Speicherung geht nur in Chrome oder Edge.';}
+}
+async function initStore(){
+  try{dirHandle=await KV.get('dir');}catch(e){dirHandle=null;}
+  if(dirHandle)await folderReady(false);
+  $('storeSel').onchange=async e=>{
+    if(e.target.value==='folder'){if(!dirHandle){await pickFolder();if(!dirHandle){e.target.value='browser';}}else{cfg.store='folder';saveCfg();await folderReady(true);}}
+    else{cfg.store='browser';saveCfg();}
+    updateStoreUI();loadSessions();
+  };
+  $('dirPick').onclick=pickFolder;
+  $('dirGrant').onclick=async()=>{await folderReady(true);updateStoreUI();loadSessions();};
+  $('copyToFolder').onclick=copyBrowserLoopsToFolder;
+  updateStoreUI();
+}
+
 // ================= Speichern: Mitschnitt und Loops =================
 let ring=null,ringLen=0,mixStart=null,mixEnd=0;
 function allocRing(){
@@ -1100,10 +1258,6 @@ function wavBlob(int16,rate){
   v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
   new Int16Array(buf,44).set(int16);
   return new Blob([buf],{type:'audio/wav'});
-}
-function download(blob,name){
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
 }
 function stamp(){const d=new Date(),p=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());}
 function safeName(s){return(s||'').replace(/[\\/:*?"<>|]+/g,'').trim();}
@@ -1130,7 +1284,7 @@ function saveMix(){
   const fd=Math.min(Math.round(sr*0.01),out.length>>1);
   for(let i=0;i<fd;i++){const g=i/fd;out[i]=out[i]*g;out[out.length-1-i]=out[out.length-1-i]*g;}
   download(wavBlob(out,sr),'Looper-Mitschnitt_'+stamp()+'_'+label+'.wav');
-  flash('Mitschnitt gespeichert ('+fmtTime((to-from)/sr)+') – liegt im Download-Ordner');
+  if(!useFolder())flash('Mitschnitt gespeichert ('+fmtTime((to-from)/sr)+') – '+whereTxt());
 }
 function fmtTime(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function fillBack(){
@@ -1157,22 +1311,32 @@ function sesInfo(s){
   const d=new Date(s.date);
   return (bars?bars+' Takt'+(bars>1?'e':'')+' · '+Math.round(240*s.sr/s.lockBar)+' BPM':(s.L/s.sr).toFixed(1)+' s')+' · '+s.layers.length+' Stufe'+(s.layers.length>1?'n':'')+' · '+d.toLocaleDateString('de-DE')+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
 }
-async function loadSessions(){try{sessions=await DB.all('sessions');}catch(e){sessions=[];}renderSessions();}
+async function loadSessions(){
+  if(useFolder()){
+    if(!dirOK&&!await folderReady(false)){sessions=[];renderSessions();return;}
+    try{sessions=await listFolderSessions();}catch(e){sessions=[];flash('Ordner konnte nicht gelesen werden: '+e.message);}
+  }else{try{sessions=await DB.all('sessions');}catch(e){sessions=[];}}
+  renderSessions();
+}
 function renderSessions(){
   const box=$('sesList');box.innerHTML='';
-  if(!sessions.length){box.innerHTML='<div class="small" style="padding-top:4px">Noch keine Loops gesichert.</div>';return;}
+  if(useFolder()&&!dirOK){
+    const b=document.createElement('button');b.className='primary';b.style.marginTop='6px';b.textContent='Zugriff auf Ordner „'+dirHandle.name+'“ erlauben';
+    b.onclick=async()=>{await folderReady(true);updateStoreUI();loadSessions();};box.appendChild(b);return;
+  }
+  if(!sessions.length){box.innerHTML='<div class="small" style="padding-top:4px">Noch keine Loops gesichert'+(useFolder()?' (Ordner „'+dirHandle.name+'“)':'')+'.</div>';return;}
   sessions.slice().sort((a,b)=>b.date-a.date).forEach(s=>{
     const row=document.createElement('div');row.className='ses';
     const t=document.createElement('span');t.innerHTML='<b></b><span class="small"></span>';
     t.querySelector('b').textContent=s.name;t.querySelector('.small').textContent=sesInfo(s);
     const bt=document.createElement('span');bt.style.whiteSpace='nowrap';
     const mk=(txt,fn)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=fn;bt.appendChild(b);return b;};
-    mk('Laden',()=>loadSession(s));
-    mk('WAV',()=>exportSessionWav(s));
+    mk('Laden',async()=>{try{loadSession(await fullSession(s));}catch(e){flash('Datei konnte nicht gelesen werden: '+e.message);}});
+    mk('WAV',async()=>{try{exportSessionWav(await fullSession(s));}catch(e){flash('Datei konnte nicht gelesen werden: '+e.message);}});
     const del=mk('Löschen',async()=>{
       if(del.dataset.arm!=='1'){del.dataset.arm='1';del.textContent='Wirklich?';setTimeout(()=>{del.dataset.arm='';del.textContent='Löschen';},3000);return;}
-      try{await DB.del(s.id,'sessions');}catch(e){}
-      sessions=sessions.filter(x=>x.id!==s.id);renderSessions();flash('Gesicherter Loop gelöscht');
+      try{await deleteSessionEntry(s);}catch(e){flash('Löschen fehlgeschlagen: '+e.message);return;}
+      sessions=sessions.filter(x=>x!==s);renderSessions();flash('Gesicherter Loop gelöscht');
     });
     row.append(t,bt);box.appendChild(row);
   });
@@ -1185,9 +1349,7 @@ async function saveSession(){
     layers:layers.map(l=>({data:l.buf.getChannelData(0).slice().buffer,muted:l.muted})),
     beats:JSON.parse(JSON.stringify(cfg.beats)),
     slot:active?active.slot:(drumsPaused?pausedSlot:null)};
-  try{s.id=await DB.put(s,'sessions');}catch(e){flash('Sichern fehlgeschlagen: '+e.message);return;}
-  sessions.push(s);renderSessions();$('sesName').value='';
-  flash('Loop „'+name+'“ gesichert');
+  if(await persistSession(s))$('sesName').value='';
 }
 function resample(d,len){
   if(d.length===len)return d;
@@ -1221,8 +1383,7 @@ async function saveSession2(){
   const s={name,date:Date.now(),sr,mode:2,lockBar,
     tracks:trk.map(t=>t.buf?{L:t.L,data:t.buf.getChannelData(0).slice().buffer,muted:t.muted,playing:t.state==='play'||t.wasPlaying}:null),
     beats:JSON.parse(JSON.stringify(cfg.beats)),slot:active?active.slot:(drumsPaused?pausedSlot:null)};
-  try{s.id=await DB.put(s,'sessions');}catch(e){flash('Sichern fehlgeschlagen: '+e.message);return;}
-  sessions.push(s);renderSessions();$('sesName').value='';flash('„'+name+'“ gesichert');
+  if(await persistSession(s))$('sesName').value='';
 }
 async function loadSession2(s){
   const ratio=sr/s.sr;
@@ -1257,13 +1418,13 @@ function exportCurrentWav(){
   if(twoMode()){
     const have=trk.filter(t=>t.buf);if(!have.length){flash('Keine Spur vorhanden');return;}
     have.forEach(t=>download(wavBlob(mixLayers([t.buf.getChannelData(0)],t.L),sr),'Spur_'+t.name+'_'+stamp()+'.wav'));
-    flash('Spuren als WAV gespeichert (ohne Drums)');return;
+    if(!useFolder())flash('Spuren als WAV gespeichert (ohne Drums) – '+whereTxt());return;
   }
   if(!ctx||!L||!layers.length){flash('Kein Loop vorhanden');return;}
   const list=layers.filter(l=>!l.muted).map(l=>l.buf.getChannelData(0));
   if(!list.length){flash('Alle Stufen stumm');return;}
   download(wavBlob(mixLayers(list,L),sr),'Loop_'+stamp()+'.wav');
-  flash('Loop als WAV gespeichert (ohne Drums) – liegt im Download-Ordner');
+  if(!useFolder())flash('Loop als WAV gespeichert (ohne Drums) – '+whereTxt());
 }
 function initSaveUI(){
   $('recMinSel').value=String(cfg.recMin);
