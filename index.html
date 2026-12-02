@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>BlueBoard Looper 5.7</title>
+<title>BlueBoard Looper 5.5</title>
 <style>
 :root{--bg:#111418;--card:#1b2027;--card2:#151a20;--line:#2c333d;--txt:#e8ecf1;--dim:#8b95a3;--rec:#e5484d;--dub:#f5a524;--play:#30a46c;--stop:#5b6573;--acc:#3e8ef7}
 *{box-sizing:border-box}
@@ -56,50 +56,7 @@ label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--txt);font-si
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}
 .bar{height:12px;background:#0f1216;border-radius:6px;overflow:hidden;margin-top:6px}
 #pos{height:100%;width:0;background:var(--acc)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:none;border-radius:0;border-right:1px solid var(--line)}.seg button:last-child{border-right:none}
-.seg button.on{background:var(--acc);color:#fff}
-#slimRow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:8px}
-.slimcount{display:flex;gap:4px}
-.slimcount span{width:24px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--card2);color:var(--dim);border:1px solid var(--line)}
-.slimcount span.on{background:var(--acc);color:#fff;border-color:var(--acc)}.slimcount span.one.on{background:var(--dub);color:#111;border-color:var(--dub)}
-.slimgrid{display:grid;gap:2px;min-width:0}
-.slimgrid .c{height:20px;border-radius:3px;background:#14181d;border:1px solid #232a33}
-.slimgrid .c.beat{border-color:#3a4350}
-.slimgrid .c.l1{background:#24344b}.slimgrid .c.l2{background:#2b62ad}.slimgrid .c.l3{background:#3e8ef7}.slimgrid .c.l4{background:#7fb2ff}
-.slimgrid .c.now{outline:2px solid var(--dub);background:var(--dub)}
-#slimInfo{white-space:nowrap}
-/* Kombi-Ansicht: kleinere Pedale, kompakte Bereiche unten, großes Raster flacher */
-body.combo .main{gap:8px}
-body.combo .card{padding:8px 12px}
-body.combo .state{font-size:34px;padding:2px}
-body.combo #msg{min-height:16px;margin-top:2px;font-size:14px}
-body.combo .vols{gap:2px 14px}
-body.combo .pedals{gap:10px;padding:0 2px 6px}
-body.combo .pedal{min-height:0;padding:6px 6px 8px;gap:3px;border-radius:14px}
-body.combo .pedal .key{font-size:26px}
-body.combo .pedal .nut{width:58px;height:58px;margin:0 0 3px}
-body.combo .pedal .knob{width:40px;height:40px;box-shadow:0 6px 0 #2b3037,0 8px 8px rgba(0,0,0,.6),inset 0 -3px 5px rgba(0,0,0,.35)}
-body.combo .pedal.down .knob{transform:translateY(6px) scale(.93)}
-body.combo .pedal .fn{font-size:13px}body.combo .pedal .fn2{font-size:12px}
-body.combo .led{width:11px;height:11px;margin-bottom:2px}
-body.combo .pedal .scr{width:7px;height:7px}
-body.combo .beat{padding:5px 8px}
-body.combo #drumInfo{display:none}
-body.combo .bigwrap{grid-template-columns:210px 1fr;gap:14px}
-body.combo .bigcount span{width:38px;height:38px;font-size:22px;border-radius:9px}
-body.combo .bigbpm{font-size:15px}body.combo .bigbpm b{font-size:24px}
-body.combo .bigname{font-size:15px}
-body.combo .biggrid{gap:2px}body.combo .biggrid .c{height:13px;border-radius:3px}body.combo .biggrid .lab{font-size:12px}
-body.combo h2{font-size:15px}
-body.combo .ch{margin-bottom:4px}
-body.combo .chip{font-size:13px;padding:2px 4px 2px 8px}body.combo .chip button{padding:2px 6px;font-size:12px}
-body.combo #layers{min-height:0}
-body.combo .save{gap:10px}body.combo .save .col{gap:4px}
-body.combo #sesList{max-height:52px}
-body.combo .ses{padding:2px 0}body.combo .ses .small{display:none}
-body.combo .ch button,body.combo .line button,body.combo .line select,body.combo .line input{padding:4px 8px;font-size:13px}
-body.combo #recInfo{font-size:12px}
+#bigBtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .bigwrap{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center}
 .bigleft{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
 .bigcount{display:flex;gap:10px}
@@ -242,9 +199,8 @@ body.combo #recInfo{font-size:12px}
 
   <section class="card span2">
     <div class="ch"><h2>Drums</h2><div id="dots"><div class="dot one"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-      <span class="sp"></span><span class="seg" title="Ansicht der Drums"><button data-v="normal">Normal</button><button data-v="combo">Kombi</button><button data-v="big">Groß</button></span><button id="bBtn0">Beat 1</button><button id="bBtn1">Beat 2</button><button id="dStop" class="hide">Stop</button></div>
+      <span class="sp"></span><button id="bigBtn" title="Große Drum-Anzeige unten ein/aus">▦ Großansicht</button><button id="bBtn0">Beat 1</button><button id="bBtn1">Beat 2</button><button id="dStop" class="hide">Stop</button></div>
     <div class="beats" id="beats"></div>
-    <div id="slimRow" class="hide"><div class="slimcount" id="slimCount"><span>1</span><span>2</span><span>3</span><span>4</span></div><div class="slimgrid" id="slimGrid"></div><span class="small" id="slimInfo"></span></div>
     <div id="drumInfo" class="small"></div>
   </section>
 
@@ -336,7 +292,7 @@ body.combo #recInfo{font-size:12px}
     <li><b>Belegung „Zwei Spuren“</b> (im Setup umschaltbar): A und B sind zwei unabhängige Aufnahmen. Einmal treten: Aufnahme starten → Aufnahme beenden (Spur läuft) → anhalten → wieder abspielen (ab Anfang, am nächsten Taktanfang). Zweimal schnell: Spur löschen. C stoppt/startet alles, C zweimal löscht beide Spuren, D wie gewohnt. Ohne Drums gibt die zuerst aufgenommene Spur den Takt vor; die zweite Spur wird auf ein Vielfaches davon ausgerichtet.</li>
     <li><b>C</b>: einmal = Stop/Play (Loop und Drums gemeinsam), zweimal schnell = alles löschen.</li>
     <li><b>D</b>: einmal = Beat 1 starten bzw. laufende Drums stoppen; zweimal schnell = zwischen Beat 1 und Beat 2 wechseln (genau am nächsten Taktanfang). Sind die Drums aus, startet D zweimal direkt Beat 2. Weil die App kurz auf einen zweiten Tritt wartet, stoppt D einmal mit knapp einer halben Sekunde Verzögerung.</li>
-    <li><b>Ansicht der Drums</b> (Umschalter Normal | Kombi | Groß bei den Drums): <i>Normal</i> wie gewohnt. <i>Kombi</i>: ausführliches Rhythmusraster wie bei „Groß“, dazu bleiben Stufen/Spuren und Speichern sichtbar (Pedale und untere Bereiche kompakter). <i>Groß</i>: unten statt Stufen und Speichern große Zählzeiten, Tempo und das ausführliche Rhythmusraster (eine Zeile je Instrument). Der Mitschnitt läuft in jeder Ansicht weiter.</li>
+    <li><b>Großansicht</b> (Knopf „▦ Großansicht“ bei den Drums): zeigt unten statt Stufen und Speichern groß die Zählzeiten 1–4, das Tempo und das Rhythmusraster des laufenden Beats mit mitlaufender Position. Nochmal klicken schaltet zurück.</li>
     <li><b>Zwei Beats:</b> Jeder Beat hat eigenes Pattern bzw. eigene Loop-Datei, eigenes Tempo und eigene Lautstärke. Ist ein Loop aufgenommen, laufen beide Beats in dessen Tempo; hat ein Beat etwa das halbe oder doppelte Tempo, bleibt dieses Verhältnis erhalten (z. B. Halftime-Teil).</li>
     <li>Ohne Pedal: Tasten 1–4 auf der Tastatur oder die Kacheln A–D anklicken.</li>
     <li><b>Setup</b> (⚙ oben rechts): Audio-Geräte, Eingangspegel, Latenz, MIDI-Tasten, Mitschnitt-Länge und Drum-Loop-Dateien – einmal einstellen, wird gespeichert.</li>
@@ -366,7 +322,7 @@ body.combo #recInfo{font-size:12px}
 
 <script>
 "use strict";
-const VERSION='5.7';
+const VERSION='5.5';
 const KONTAKT_URL='https://github.com/app-laden';
 const $=id=>document.getElementById(id);
 $('ver').textContent=VERSION;$('ver2').textContent=VERSION;
@@ -1641,20 +1597,7 @@ function initSaveUI(){
 // ================= Große Drum-Anzeige (ab 5.5) =================
 const INSTR=[['k','Bassdrum'],['sn','Snare'],['h','Hi-Hat'],['o','Hi-Hat offen'],['r','Rimshot'],['c','Clap'],['cl','Clave'],['cb','Cowbell'],
   ['cg','Conga'],['cm','Conga ged.'],['cs','Conga Slap'],['tb','Tumba'],['bo','Bongo'],['sh','Shaker']];
-let bigKey='',bigCells=[],slimCells=[];
-function buildSlim(){
-  const box=$('slimGrid');box.innerHTML='';slimCells=[];
-  const slot=active?active.slot:0,s=selPattern(slot);
-  if(s.kind!=='synth'){box.style.gridTemplateColumns='1fr';box.innerHTML='<span class="small">Loop-Datei – kein Raster</span>';return;}
-  const p=s.p,keys=INSTR.map(x=>x[0]).filter(k=>p[k]),per=p.s/(p.bars||1)/4;
-  box.style.gridTemplateColumns='repeat('+p.s+',minmax(0,1fr))';
-  for(let i=0;i<p.s;i++){
-    let sum=0;keys.forEach(k=>{sum+=({X:1,x:0.75,g:0.3}[p[k][i]]||0);});
-    const lv=sum>=2?4:sum>=1.2?3:sum>=0.6?2:sum>0?1:0;
-    const c=document.createElement('div');c.className='c'+(i%per===0?' beat':'')+(lv?' l'+lv:'');
-    box.appendChild(c);slimCells[i]=c;
-  }
-}
+let bigKey='',bigCells=[];
 function buildBigGrid(){
   const box=$('bigGrid');box.innerHTML='';bigCells=[];
   const slot=active?active.slot:0,s=selPattern(slot);
@@ -1673,14 +1616,12 @@ function buildBigGrid(){
 }
 let bigNow=-1;
 function tickBig(f){
-  if(cfg.drumView!=='big'&&cfg.drumView!=='combo')return;
+  if(!cfg.bigDrums)return;
   const slot=active?active.slot:0,s=selPattern(slot);
   const key=slot+'|'+beat(slot).pattern;
   if(key!==bigKey){bigKey=key;buildBigGrid();bigNow=-1;}
-  if(cfg.drumView!=='normal'){
-    $('bigName').textContent=active?('Beat '+(slot+1)+': '+(s.kind==='synth'?s.p.n:s.u.name)):'Drums aus';
-    $('bigBpm').textContent=ctx?Math.round(shownBpm(slot)):Math.round(beat(slot).bpm);
-  }
+  $('bigName').textContent=active?('Beat '+(slot+1)+': '+(s.kind==='synth'?s.p.n:s.u.name)):'Drums aus';
+  $('bigBpm').textContent=ctx?Math.round(shownBpm(slot)):Math.round(beat(slot).bpm);
   let beatI=-1,step=-1,barTxt='';
   if(active&&ctx&&f>=active.startAt){
     const bar=curBar(slot),ph=(((f-active.origin)%bar)+bar)%bar;beatI=Math.floor(ph/bar*4);
@@ -1690,28 +1631,19 @@ function tickBig(f){
       if(p.bars>1)barTxt='Takt '+(Math.floor(step/(p.s/p.bars))+1)+' von '+p.bars;
     }
   }
-  const combo=false;
-  [...$(combo?'slimCount':'bigCount').children].forEach((e,i)=>{e.className=(i===0?'one ':'')+(i===beatI?'on':'');});
-  if(combo){$('slimInfo').textContent=active?(s.kind==='synth'?s.p.n:s.u.name)+(barTxt?' · '+barTxt:''):'Drums aus';}
-  else $('bigBar').textContent=barTxt;
+  [...$('bigCount').children].forEach((e,i)=>{e.className=(i===0?'one ':'')+(i===beatI?'on':'');});
+  $('bigBar').textContent=barTxt;
   if(step!==bigNow){
-    if(combo){
-      if(bigNow>=0&&slimCells[bigNow])slimCells[bigNow].classList.remove('now');
-      if(step>=0&&slimCells[step])slimCells[step].classList.add('now');
-    }else{
-      if(bigNow>=0&&bigCells[bigNow])bigCells[bigNow].forEach(c=>c.classList.remove('now'));
-      if(step>=0&&bigCells[step])bigCells[step].forEach(c=>c.classList.add('now'));
-    }
+    if(bigNow>=0&&bigCells[bigNow])bigCells[bigNow].forEach(c=>c.classList.remove('now'));
+    if(step>=0&&bigCells[step])bigCells[step].forEach(c=>c.classList.add('now'));
     bigNow=step;
   }
 }
 function applyBig(){
-  const v=cfg.drumView||'normal',big=v==='big',combo=v==='combo';
-  $('bigDrums').classList.toggle('hide',!(big||combo));$('layersCard').classList.toggle('hide',big);$('saveCard').classList.toggle('hide',big);
-  $('slimRow').classList.add('hide');
-  document.body.classList.toggle('combo',combo);
-  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  bigKey='';bigNow=-1;
+  const on=!!cfg.bigDrums;
+  $('bigDrums').classList.toggle('hide',!on);$('layersCard').classList.toggle('hide',on);$('saveCard').classList.toggle('hide',on);
+  $('bigBtn').classList.toggle('on',on);$('bigBtn').textContent=on?'▦ Normalansicht':'▦ Großansicht';
+  bigKey='';
 }
 // ================= Anzeige =================
 const stateNames={empty:'LEER',rec:'AUFNAHME',play:'WIEDERGABE',dub:'OVERDUB',stopped:'GESTOPPT'};
@@ -1887,9 +1819,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 }
 
 buildBeatUI();initSaveUI();applyCfg();
-if(!cfg.drumView)cfg.drumView=cfg.bigDrums?'big':'normal';
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{cfg.drumView=b.dataset.v;saveCfg();applyBig();});
-applyBig();
+$('bigBtn').onclick=()=>{cfg.bigDrums=!cfg.bigDrums;saveCfg();applyBig();};applyBig();
 $('modeSel').onchange=e=>{
   const v=Number(e.target.value);if(v===cfg.mode)return;
   const content=L>0||trk.some(t=>t.L>0||t.state==='rec')||state==='rec';
